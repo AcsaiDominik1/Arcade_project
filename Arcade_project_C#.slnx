@@ -1,4 +1,5 @@
 <Solution>
-  <Project Path="../player move/player move/player move.csproj" />
+  <Project Path="../enemySpawn/enemySpawn.csproj" Id="8cf1e62d-b2e2-405a-b1a2-b0488b27c2f7" />
   <Project Path="Arcade_project_C#.csproj" />
+  <Project Path="player move/player move.csproj" />
 </Solution>
