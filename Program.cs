@@ -10,15 +10,16 @@
         static readonly string S2enemy = "👽";
         static readonly string S3enemy = "👾";
         static readonly string bullet = "🧨";
+        static string[] spaceshipRow = new string[mapColumn];
+        static string[,] matrix = new string[mapRow, mapColumn];
 
         static string[,] MapGenerate()
         {
-            string[,] matrix = new string[mapRow, mapColumn];
             for (int i = 0; i < mapRow; i++)
             {
                 for (int j = 0; j < mapColumn; j++)
                 {
-                    matrix[i, j] = "-";
+                    matrix[i, j] = "--";
 
                 }
             }
@@ -35,7 +36,7 @@
                 {
                     if (j == 0)
                     {
-                        Console.Write("\t\t\t\t\t" + map[i, j] + " ");
+                        Console.Write(map[i, j] + " ");
                     }
                     else
                     {
@@ -46,24 +47,82 @@
             }
         }
 
-        static void MapSpaceshipRow()
+        static string[] MapSpaceshipRow()
         {
-            string[] spaceshipRow = new string[mapColumn];
             int middle = mapColumn / 2;
             for (int i = 0; i < mapColumn; i++)
             {
                 if (i == 0)
                 {
-                    spaceshipRow[i] = " ";
-                    Console.Write("\t\t\t\t\t" + spaceshipRow[i] + " ");
+                    spaceshipRow[i] = "  ";
                 } else if (i == middle)
                 {
-                    spaceshipRow[i] = spaceship ;
+                    spaceshipRow[i] = spaceship;
+
+                } else
+                {
+                    spaceshipRow[i] = "  ";
+                }
+            }
+            return spaceshipRow;
+        }
+
+        static void SpaceshipWrite()
+        {
+            string[] spaceshipRow = MapSpaceshipRow();
+
+            for (int i = 0;i < mapColumn; i++)
+            {
+                if (i == 0)
+                {
                     Console.Write(spaceshipRow[i] + " ");
                 } else
                 {
-                    spaceshipRow[i] = " ";
                     Console.Write(spaceshipRow[i] + " ");
+                }
+            }
+            Console.WriteLine();
+        }
+
+        static void MoveSpaceship()
+        {
+            int playerPosition = 13;
+            bool isDead = false;
+
+            while (isDead != true)
+            {
+                if (Console.KeyAvailable)
+                {
+                    ConsoleKeyInfo inputKey = Console.ReadKey(true);
+
+                    if (inputKey.Key == ConsoleKey.LeftArrow)
+                    {
+                        if (playerPosition == 0)
+                        {
+                            playerPosition = 0;
+                        } else
+                        {
+                            spaceshipRow[playerPosition] = "  ";
+                            playerPosition--;
+                            spaceshipRow[playerPosition] = spaceship;
+                            SpaceshipWrite();
+                        }
+                    } else if (inputKey.Key == ConsoleKey.RightArrow)
+                    {
+                        if (playerPosition == 24)
+                        {
+                            playerPosition = 24;
+                        } else
+                        {
+                            spaceshipRow[playerPosition] = "  ";
+                            playerPosition++;
+                            spaceshipRow[playerPosition] = spaceship;
+                            SpaceshipWrite();
+                        }
+                    } else if (inputKey.Key == ConsoleKey.Spacebar)
+                    {
+                        continue;
+                    }
                 }
             }
         }
@@ -74,7 +133,8 @@
             Console.InputEncoding = System.Text.Encoding.UTF8; ;
 
             MapWrite();
-            MapSpaceshipRow();
+            SpaceshipWrite();
+            MoveSpaceship();
         }
     }
 }
