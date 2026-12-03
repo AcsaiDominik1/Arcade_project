@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="../player move/player move/player move.csproj" />
   <Project Path="Arcade_project_C#.csproj" />
 </Solution>
