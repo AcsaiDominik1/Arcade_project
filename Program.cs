@@ -6,14 +6,14 @@
         static int mapColumn = 15;
         static int mapRow = 10;
 
-        static int[,] MapGenerate()
+        static string[,] MapGenerate()
         {
-            int[,] matrix = new int[mapRow, mapColumn];
+            string[,] matrix = new string[mapRow, mapColumn];
             for (int i = 0; i < mapRow; i++)
             {
                 for (int j = 0; j < mapColumn; j++)
                 {
-                    matrix[i, j] = 0;
+                    matrix[i, j] = "-";
 
                 }
             }
@@ -22,7 +22,7 @@
 
         static void Main(string[] args)
         {
-            int[,] map = MapGenerate();
+            string[,] map = MapGenerate();
 
             for (int i = 0; i < mapRow; i++)
             {
