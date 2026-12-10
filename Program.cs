@@ -1,17 +1,25 @@
-﻿namespace Arcade_project_C_
+﻿
+namespace Arcade_project_C_
 {
     internal class Program
     {
-        //Settings:
+        // Settings
         static readonly int mapColumn = 25;
         static readonly int mapRow = 10;
+
         static readonly string spaceship = "🚀";
         static readonly string S1enemy = "🛸";
         static readonly string S2enemy = "👽";
         static readonly string S3enemy = "👾";
         static readonly string bullet = "🧨";
+
+        static readonly int bulletMoveTime = 100;
+
         static string[] spaceshipRow = new string[mapColumn];
         static string[,] matrix = new string[mapRow, mapColumn];
+
+        static bool isDead = false;
+        static int playerPosition = 13;
 
         static string[,] MapGenerate()
         {
@@ -20,7 +28,6 @@
                 for (int j = 0; j < mapColumn; j++)
                 {
                     matrix[i, j] = "--";
-
                 }
             }
             return matrix;
@@ -28,21 +35,13 @@
 
         static void MapWrite()
         {
-            string[,] map = MapGenerate();
-
             for (int i = 0; i < mapRow; i++)
             {
                 for (int j = 0; j < mapColumn; j++)
                 {
-                    if (j == 0)
-                    {
-                        Console.Write(map[i, j] + " ");
-                    }
-                    else
-                    {
-                        Console.Write(map[i, j] + " ");
-                    }
+                    Console.Write(matrix[i, j] + " ");
                 }
+
                 Console.WriteLine();
             }
         }
@@ -67,15 +66,22 @@
             Console.WriteLine();
         }
 
-        static void MoveSpaceship()
+        static void GameDraw()
         {
-            int playerPosition = 13;
-            bool isDead = false;
+            Console.SetCursorPosition(0, 0);
 
+            MapWrite();
+            SpaceshipWrite();
+        }
+
+        static void GameLoop()
+        {
+            MapGenerate();
             MapSpaceshipRow();
 
             spaceshipRow[playerPosition] = spaceship;
-            SpaceshipWrite();
+
+            GameDraw();
 
             while (!isDead)
             {
@@ -83,23 +89,31 @@
                 {
                     ConsoleKeyInfo inputKey = Console.ReadKey(true);
 
-                    if (inputKey.Key == ConsoleKey.LeftArrow && playerPosition > 0)
+                    if (inputKey.Key == ConsoleKey.LeftArrow &&
+                        playerPosition > 0)
                     {
-                        spaceshipRow[playerPosition] = "  ";
                         playerPosition--;
-                        spaceshipRow[playerPosition] = spaceship;
-                        Console.SetCursorPosition(0, Console.CursorTop - 1);
-                        
-                        SpaceshipWrite();
                     }
-                    else if (inputKey.Key == ConsoleKey.RightArrow && playerPosition < 24)
+
+                    else if (inputKey.Key == ConsoleKey.RightArrow &&
+                             playerPosition < mapColumn - 1)
                     {
-                        spaceshipRow[playerPosition] = "  ";
                         playerPosition++;
-                        spaceshipRow[playerPosition] = spaceship;
-                        Console.SetCursorPosition(0, Console.CursorTop - 1);
-                        SpaceshipWrite();
                     }
+
+                    else if (inputKey.Key == ConsoleKey.Spacebar)
+                    {
+                        matrix[mapRow - 1, playerPosition] = bullet;
+                    }
+
+                    for (int i = 0; i < mapColumn; i++)
+                    {
+                        spaceshipRow[i] = "  ";
+                    }
+
+                    spaceshipRow[playerPosition] = spaceship;
+
+                    GameDraw();
                 }
             }
         }
@@ -110,9 +124,7 @@
             Console.InputEncoding = System.Text.Encoding.UTF8;
             Console.CursorVisible = false;
 
-            MapWrite();
-            SpaceshipWrite();
-            MoveSpaceship();
+            GameLoop();
         }
     }
 }
