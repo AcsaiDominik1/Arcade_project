@@ -18,7 +18,7 @@ namespace Arcade_project_C_
 
         static string[] spaceshipRow = new string[mapColumn];
         static string[,] matrix = new string[mapRow, mapColumn];
-        static int[,] bulletPositions = new int[10, 2];
+        static int[,] bulletPositions = new int[20, 2];
 
         static Stopwatch bulletTimer = new Stopwatch();
         static Stopwatch gameTimer = new Stopwatch();
@@ -26,6 +26,7 @@ namespace Arcade_project_C_
         static bool isDead = false;
         static int playerPosition = 13;
         static int playerPoints = 0;
+        static bool keyPressed = false;
 
         static string[,] MapGenerate()
         {
@@ -33,7 +34,7 @@ namespace Arcade_project_C_
             {
                 for (int j = 0; j < mapColumn; j++)
                 {
-                    matrix[i, j] = "--";
+                    matrix[i, j] = "  ";
                 }
             }
             return matrix;
@@ -150,7 +151,7 @@ namespace Arcade_project_C_
 
                     else if (inputKey.Key == ConsoleKey.Spacebar)
                     {
-                        for (int i = 0; i < bulletPositions.GetLength(0); i ++)
+                        for (int i = 0; i < bulletPositions.GetLength(0); i++)
                         {
                             if (bulletPositions[i, 0] == -1)
                             {
@@ -176,13 +177,54 @@ namespace Arcade_project_C_
             }
         }
 
+        static void Exit()
+        {
+            Console.WriteLine();
+            Console.WriteLine();
+            Console.WriteLine("Köszönjük, hogy a játékunkat választotta!");
+            Thread.Sleep(2000);
+            Console.WriteLine();
+        }
+
+        static void Menu()
+        {
+            Console.WriteLine();
+            Console.WriteLine("Üdvözöllek a Space Warrior nevű játékunkban!");
+            Console.WriteLine("A játékot fejlesztették: ");
+            Console.WriteLine("\t• Gülcan Samet Levente");
+            Console.WriteLine("\t• Takács-Taksonyi Botond");
+            Console.WriteLine("\t• Acsai Dominik");
+            Console.WriteLine("");
+            Console.WriteLine("A játék indításához nyomja meg az 1-es gombot");
+            Console.WriteLine("A kilépéshez nyomja meg a 2-es gombot");
+
+            do
+            {
+                if (Console.KeyAvailable)
+                {
+                    ConsoleKeyInfo inputKey = Console.ReadKey(true);
+
+                    if (inputKey.Key == ConsoleKey.D1)
+                    {
+                        keyPressed = true;
+                        GameLoop();
+                    }
+                    else if (inputKey.Key == ConsoleKey.D2)
+                    {
+                        keyPressed = true;
+                        Exit();
+                    }
+                }
+            } while (keyPressed == false);
+        }
+
         static void Main(string[] args)
         {
             Console.OutputEncoding = System.Text.Encoding.UTF8;
             Console.InputEncoding = System.Text.Encoding.UTF8;
             Console.CursorVisible = false;
 
-            GameLoop();
+            Menu();
         }
     }
 }
