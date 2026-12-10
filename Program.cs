@@ -1,6 +1,7 @@
 ﻿
 namespace Arcade_project_C_
 {
+    using System.Diagnostics;
     internal class Program
     {
         // Settings
@@ -17,9 +18,14 @@ namespace Arcade_project_C_
 
         static string[] spaceshipRow = new string[mapColumn];
         static string[,] matrix = new string[mapRow, mapColumn];
+        static int[,] bulletPositions = new int[10, 2];
+
+        static Stopwatch bulletTimer = new Stopwatch();
+        static Stopwatch gameTimer = new Stopwatch();
 
         static bool isDead = false;
         static int playerPosition = 13;
+        static int playerPoints = 0;
 
         static string[,] MapGenerate()
         {
@@ -68,14 +74,55 @@ namespace Arcade_project_C_
 
         static void GameDraw()
         {
+            MapGenerate();
+            for (int i = 0; i < bulletPositions.GetLength(0); i++)
+            {
+                if (bulletPositions[i, 0] != -1)
+                {
+                    matrix[bulletPositions[i, 0], bulletPositions[i, 1]] = bullet;
+                }
+            }
+
             Console.SetCursorPosition(0, 0);
 
             MapWrite();
             SpaceshipWrite();
         }
 
+        static void BulletsInitialize()
+        {
+            for (int i = 0; i < bulletPositions.GetLength(0); i++)
+            {
+                bulletPositions[i, 0] = -1;
+                bulletPositions[i, 1] = -1;
+            }
+        }
+
+        static void MoveBullets()
+        {
+            if (bulletTimer.ElapsedMilliseconds >= bulletMoveTime)
+            {
+                for (int i = 0; i < bulletPositions.GetLength(0); i++)
+                {
+                    if (bulletPositions[i, 0] != -1)
+                    {
+                        bulletPositions[i, 0]--;
+
+                        if (bulletPositions[i, 0] < 0)
+                        {
+                            bulletPositions[i, 0] = -1;
+                            bulletPositions[i, 1] = -1;
+                        }
+                    }
+                }
+                bulletTimer.Restart();
+            }
+        }
+
         static void GameLoop()
         {
+            BulletsInitialize();
+            bulletTimer.Start();
             MapGenerate();
             MapSpaceshipRow();
 
@@ -103,6 +150,16 @@ namespace Arcade_project_C_
 
                     else if (inputKey.Key == ConsoleKey.Spacebar)
                     {
+                        for (int i = 0; i < bulletPositions.GetLength(0); i ++)
+                        {
+                            if (bulletPositions[i, 0] == -1)
+                            {
+                                bulletPositions[i, 0] = mapRow - 1;
+                                bulletPositions[i, 1] = playerPosition;
+
+                                break;
+                            }
+                        }
                         matrix[mapRow - 1, playerPosition] = bullet;
                     }
 
@@ -113,8 +170,9 @@ namespace Arcade_project_C_
 
                     spaceshipRow[playerPosition] = spaceship;
 
-                    GameDraw();
                 }
+                MoveBullets();
+                GameDraw();
             }
         }
 
