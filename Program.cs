@@ -312,6 +312,7 @@ namespace Arcade_project_C_
             } while (keyPressed == false);
         }
 
+
         static void Main(string[] args)
         {
             Console.OutputEncoding = System.Text.Encoding.UTF8;
