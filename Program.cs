@@ -8,11 +8,11 @@ namespace Arcade_project_C_
         static readonly int mapColumn = 25;
         static readonly int mapRow = 10;
 
-        static readonly string spaceship = "🚀";
-        static readonly string S1enemy = "🛸";
-        static readonly string S2enemy = "👽";
-        static readonly string S3enemy = "👾";
-        static readonly string bullet = "🧨";
+        const string spaceship = "🚀";
+        const string S1enemy = "🛸";
+        const string S2enemy = "👽";
+        const string S3enemy = "👾";
+        const string bullet = "🧨";
 
         static readonly int bulletMoveTime = 100;
 
@@ -81,6 +81,17 @@ namespace Arcade_project_C_
                 if (bulletPositions[i, 0] != -1)
                 {
                     matrix[bulletPositions[i, 0], bulletPositions[i, 1]] = bullet;
+                }
+            }
+
+            for (int i = 0; i < enemies.GetLength(0); i++)
+            {
+                for (int j = 0; j < enemies.GetLength(1); j++)
+                {
+                    if (enemies[i, j] != null && enemies[i, j] != "")
+                    {
+                        matrix[i % mapRow, j] = enemies[i, j];
+                    }
                 }
             }
 
@@ -173,7 +184,90 @@ namespace Arcade_project_C_
 
                 }
                 MoveBullets();
+                UpdateEnemies();
                 GameDraw();
+            }
+        }
+
+        static string[,] enemies = new string[mapRow, mapColumn];
+
+        static Random r = new Random();
+
+        static Stopwatch spawnTimer = Stopwatch.StartNew();
+        static Stopwatch moveTimer = Stopwatch.StartNew();
+
+        public static void UpdateEnemies()
+        {
+            if (moveTimer.ElapsedMilliseconds >= 500)
+            {
+                MoveEnemies();
+                moveTimer.Restart();
+            }
+
+            if (spawnTimer.ElapsedMilliseconds >= 2000)
+            {
+                SpawnEnemy();
+                spawnTimer.Restart();
+            }
+        }
+
+        static bool isColumnFree(int oszlop)
+        {
+            for (int i = 0; i < enemies.GetLength(0); i++)
+            {
+                if (enemies[i, oszlop] == S1enemy)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        static bool hasFreeColumn()
+        {
+            for (int i = 0; i < enemies.GetLength(1); i++)
+            {
+                if (isColumnFree(i))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        static void SpawnEnemy()
+        {
+            if (hasFreeColumn() == true)
+            {
+                int oszlop = r.Next(0, enemies.GetLength(1));
+
+                while (isColumnFree(oszlop) == false)
+                {
+                    oszlop = r.Next(0, enemies.GetLength(1));
+                }
+
+                enemies[0, oszlop] = S1enemy;
+            }
+        }
+
+        static void MoveEnemies()
+        {
+            for (int i = enemies.GetLength(0) - 1; i >= 0; i--)
+            {
+                for (int j = 0; j < enemies.GetLength(1); j++)
+                {
+                    if (enemies[i, j] == S1enemy )
+                    {
+                        if (i < enemies.GetLength(0) - 1)
+                        {
+                            enemies[i + 1, j] = S1enemy;
+                        }
+
+                        enemies[i, j] = "";
+                    }
+                }
             }
         }
 
