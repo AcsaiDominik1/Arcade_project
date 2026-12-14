@@ -28,8 +28,8 @@ namespace Arcade_project_C_
 
         static bool isDead = false;
         static int playerPosition = 13;
-        static int playerPoints = 0;
         static bool keyPressed = false;
+        static int enemiesKilled = 0;
 
         static string[,] MapGenerate()
         {
@@ -165,14 +165,16 @@ namespace Arcade_project_C_
 
                     else if (inputKey.Key == ConsoleKey.Spacebar)
                     {
+                        bool bulletPlaced = false;
+
                         for (int i = 0; i < bulletPositions.GetLength(0); i++)
                         {
-                            if (bulletPositions[i, 0] == -1)
+                            if (bulletPositions[i, 0] == -1 && !bulletPlaced)
                             {
                                 bulletPositions[i, 0] = mapRow - 1;
                                 bulletPositions[i, 1] = playerPosition;
 
-                                break;
+                                bulletPlaced = true;
                             }
                         }
                         matrix[mapRow - 1, playerPosition] = bullet;
@@ -187,6 +189,7 @@ namespace Arcade_project_C_
 
                 }
                 MoveBullets();
+                BulletInspection();
                 UpdateEnemies();
                 GameDraw();
             }
@@ -254,7 +257,7 @@ namespace Arcade_project_C_
             {
                 for (int j = 0; j < enemies.GetLength(1); j++)
                 {
-                    if (enemies[i, j] == S1enemy )
+                    if (enemies[i, j] == S1enemy)
                     {
                         if (i < enemies.GetLength(0) - 1)
                         {
@@ -262,6 +265,37 @@ namespace Arcade_project_C_
                         }
 
                         enemies[i, j] = "";
+                    }
+                }
+            }
+        }
+
+        static void BulletInspection()
+        {
+            for (int i = 0; i < enemies.GetLength(0); i++)
+            {
+                for (int j = 0; j < enemies.GetLength(1); j++)
+                {
+                    if (enemies[i, j] == S1enemy)
+                    {
+                        bool hit = false;
+
+                        for (int k = 0; k < bulletPositions.GetLength(0); k++)
+                        {
+                            if (!hit &&
+                                bulletPositions[k, 0] == i &&
+                                bulletPositions[k, 1] == j)
+                            {
+                                enemiesKilled++;
+
+                                enemies[i, j] = "";
+
+                                bulletPositions[k, 0] = -1;
+                                bulletPositions[k, 1] = -1;
+
+                                hit = true;
+                            }
+                        }
                     }
                 }
             }
