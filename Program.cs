@@ -30,6 +30,7 @@ namespace Arcade_project_C_
         static int playerPosition = 13;
         static bool keyPressed = false;
         static int enemiesKilled = 0;
+        static int livesLeft = 3;
 
         static string[,] MapGenerate()
         {
@@ -191,6 +192,7 @@ namespace Arcade_project_C_
                 MoveBullets();
                 BulletInspection();
                 UpdateEnemies();
+                CheckAlive();
                 GameDraw();
             }
         }
@@ -263,8 +265,22 @@ namespace Arcade_project_C_
                         {
                             enemies[i + 1, j] = S1enemy;
                         }
+                        else
+                        {
+                            enemies[i, j] = "";
+                            livesLeft--;
 
-                        enemies[i, j] = "";
+                            if (livesLeft == 0)
+                            {
+                                GameOver();
+                                isDead = true;
+                            }
+                        }
+
+                        if (i < enemies.GetLength(0) - 1)
+                        {
+                            enemies[i, j] = "";
+                        }
                     }
                 }
             }
@@ -299,6 +315,20 @@ namespace Arcade_project_C_
                     }
                 }
             }
+        }
+
+        static void CheckAlive()
+        {
+            if (enemies[mapRow - 1, playerPosition] == S1enemy)
+            {
+                isDead = true;
+                GameOver();
+            }
+        }
+
+        static void GameOver()
+        {
+
         }
 
         static void Exit()
