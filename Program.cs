@@ -4,14 +4,14 @@ namespace Arcade_project_C_
     using System.Diagnostics;
     internal class Program
     {
+        static Random r = new Random();
+
         // Settings
         static readonly int mapColumn = 25;
         static readonly int mapRow = 10;
 
         const string spaceship = "🚀";
         const string S1enemy = "🛸";
-        const string S2enemy = "👽";
-        const string S3enemy = "👾";
         const string bullet = "🧨";
 
         static readonly int bulletMoveTime = 100;
@@ -19,9 +19,12 @@ namespace Arcade_project_C_
         static string[] spaceshipRow = new string[mapColumn];
         static string[,] matrix = new string[mapRow, mapColumn];
         static int[,] bulletPositions = new int[20, 2];
+        static string[,] enemies = new string[mapRow, mapColumn];
 
         static Stopwatch bulletTimer = new Stopwatch();
         static Stopwatch gameTimer = new Stopwatch();
+        static Stopwatch spawnTimer = Stopwatch.StartNew();
+        static Stopwatch moveTimer = Stopwatch.StartNew();
 
         static bool isDead = false;
         static int playerPosition = 13;
@@ -189,14 +192,7 @@ namespace Arcade_project_C_
             }
         }
 
-        static string[,] enemies = new string[mapRow, mapColumn];
-
-        static Random r = new Random();
-
-        static Stopwatch spawnTimer = Stopwatch.StartNew();
-        static Stopwatch moveTimer = Stopwatch.StartNew();
-
-        public static void UpdateEnemies()
+        static void UpdateEnemies()
         {
             if (moveTimer.ElapsedMilliseconds >= 500)
             {
