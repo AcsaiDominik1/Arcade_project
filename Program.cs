@@ -219,7 +219,7 @@ namespace Arcade_project_C_
                 moveTimer.Restart();
             }
 
-            if (spawnTimer.ElapsedMilliseconds >= 2000)
+            if (spawnTimer.ElapsedMilliseconds >= 1000)
             {
                 SpawnEnemy();
                 spawnTimer.Restart();
@@ -336,6 +336,7 @@ namespace Arcade_project_C_
             Console.WriteLine("\t Space Warrior");
             Console.WriteLine("");
         }
+
         static void HUD()
         {
             int width = mapColumn * 3;
