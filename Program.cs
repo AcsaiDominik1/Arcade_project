@@ -376,8 +376,10 @@ namespace Arcade_project_C_
             Console.Write($"\t Pontszám: {enemiesKilled} Idő: {time}");
             Console.WriteLine();
             Console.WriteLine("Köszönjük, hogy a játékunkat választotta!");
-            Thread.Sleep(7000);
-
+            Thread.Sleep(10000);
+            Console.Clear();
+            Console.SetCursorPosition(0, 0);
+            Menu();
         }
 
         static void Exit()
@@ -391,6 +393,7 @@ namespace Arcade_project_C_
 
         static void Menu()
         {
+            keyPressed = false;
             Console.WriteLine();
             Console.WriteLine("Üdvözöllek a Space Warrior nevű játékunkban!");
             Console.WriteLine("A játékot fejlesztették: ");
