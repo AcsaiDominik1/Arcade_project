@@ -2,8 +2,6 @@
 namespace Arcade_project_C_
 {
     using System.Diagnostics;
-    using System.Reflection;
-
     internal class Program
     {
         static Random r = new Random();
@@ -32,8 +30,6 @@ namespace Arcade_project_C_
         static int playerPosition = 13;
         static bool keyPressed = false;
         static int enemiesKilled = 0;
-        static int livesLeft = 3;
-        const int maxLives = 3;
 
         static string[,] MapGenerate()
         {
@@ -102,11 +98,7 @@ namespace Arcade_project_C_
                 }
             }
 
-            Title();
-
-            HUD();
-
-            Console.SetCursorPosition(0, 4);
+            Console.SetCursorPosition(0, 0);
 
             MapWrite();
             SpaceshipWrite();
@@ -149,11 +141,8 @@ namespace Arcade_project_C_
             MapGenerate();
             MapSpaceshipRow();
 
-            gameTimer.Start();
-
             spaceshipRow[playerPosition] = spaceship;
 
-            Console.Clear();
             GameDraw();
 
             while (!isDead)
@@ -202,12 +191,7 @@ namespace Arcade_project_C_
                 MoveBullets();
                 BulletInspection();
                 UpdateEnemies();
-                CheckAlive();
                 GameDraw();
-                if (isDead == true)
-                {
-                    GameOver();
-                }
             }
         }
 
@@ -279,21 +263,8 @@ namespace Arcade_project_C_
                         {
                             enemies[i + 1, j] = S1enemy;
                         }
-                        else
-                        {
-                            enemies[i, j] = "";
-                            livesLeft--;
 
-                            if (livesLeft == 0)
-                            {
-                                isDead = true;
-                            }
-                        }
-
-                        if (i < enemies.GetLength(0) - 1)
-                        {
-                            enemies[i, j] = "";
-                        }
+                        enemies[i, j] = "";
                     }
                 }
             }
@@ -328,56 +299,6 @@ namespace Arcade_project_C_
                     }
                 }
             }
-        }
-
-        static void Title()
-        {
-            Console.SetCursorPosition(0, 0);
-            Console.WriteLine("\t Space Warrior");
-            Console.WriteLine("");
-        }
-        static void HUD()
-        {
-            int width = mapColumn * 3;
-
-            string hearts = "";
-            for (int i = 0; i < maxLives; i++)
-            {
-                hearts += i < livesLeft ? "💖" : "🖤";
-            }
-
-            string time = gameTimer.Elapsed.ToString(@"m\:ss");
-
-            Console.SetCursorPosition(0, 2);
-            Console.Write($"{hearts}   Pontszám: {enemiesKilled}   Idő: {time}".PadRight(width));
-
-            Console.SetCursorPosition(0, mapRow + 5);
-            Console.Write("← → mozgás    SPACE lövés".PadRight(width));
-        }
-
-        static void CheckAlive()
-        {
-            if (enemies[mapRow - 1, playerPosition] == S1enemy)
-            {
-                isDead = true;
-            }
-        }
-
-        static void GameOver()
-        {
-            gameTimer.Stop();
-            Console.Clear();
-
-            string time = gameTimer.Elapsed.ToString(@"m\:ss");
-
-            Console.SetCursorPosition(0, 0);
-            Console.WriteLine("\t Game Over");
-            Console.WriteLine();
-            Console.Write($"\t Pontszám: {enemiesKilled} Idő: {time}");
-            Console.WriteLine();
-            Console.WriteLine("Köszönjük, hogy a játékunkat választotta!");
-            Thread.Sleep(7000);
-
         }
 
         static void Exit()
