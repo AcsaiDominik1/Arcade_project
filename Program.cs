@@ -219,7 +219,7 @@ namespace Arcade_project_C_
                 moveTimer.Restart();
             }
 
-            if (spawnTimer.ElapsedMilliseconds >= 1000)
+            if (spawnTimer.ElapsedMilliseconds >= 2000)
             {
                 SpawnEnemy();
                 spawnTimer.Restart();
@@ -336,7 +336,6 @@ namespace Arcade_project_C_
             Console.WriteLine("\t Space Warrior");
             Console.WriteLine("");
         }
-
         static void HUD()
         {
             int width = mapColumn * 3;
@@ -377,10 +376,8 @@ namespace Arcade_project_C_
             Console.Write($"\t Pontszám: {enemiesKilled} Idő: {time}");
             Console.WriteLine();
             Console.WriteLine("Köszönjük, hogy a játékunkat választotta!");
-            Thread.Sleep(10000);
-            Console.Clear();
-            Console.SetCursorPosition(0, 0);
-            Menu();
+            Thread.Sleep(7000);
+
         }
 
         static void Exit()
@@ -394,7 +391,6 @@ namespace Arcade_project_C_
 
         static void Menu()
         {
-            keyPressed = false;
             Console.WriteLine();
             Console.WriteLine("Üdvözöllek a Space Warrior nevű játékunkban!");
             Console.WriteLine("A játékot fejlesztették: ");
